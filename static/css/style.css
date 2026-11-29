@@ -376,3 +376,400 @@ button:hover,
     }
  
 }
+
+
+ 
+/* =========================================
+   BOOKTRACKER - POLISHED LAYOUT
+========================================= */
+ 
+* {
+    box-sizing: border-box;
+}
+ 
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #fcf8f8;
+    color: #493b3b;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+ 
+/* NAVIGATION */
+ 
+.navbar {
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid #f3dddd;
+    box-shadow: 0 3px 15px rgba(100, 55, 55, 0.04);
+    padding: 0;
+}
+ 
+.nav-container {
+    width: min(1120px, 92%);
+    min-height: 76px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+ 
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #a94f68;
+    font-size: 23px;
+    font-weight: 750;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+ 
+.brand-icon {
+    font-size: 25px;
+}
+ 
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 26px;
+}
+ 
+.nav-links a {
+    color: #665353;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+ 
+.nav-links a:hover {
+    color: #c66b83;
+}
+ 
+.nav-links .nav-signup {
+    padding: 10px 19px;
+    background: #f5afaf;
+    color: #ffffff;
+    border-radius: 9px;
+}
+ 
+.nav-links .nav-signup:hover {
+    background: #e995a3;
+    color: #ffffff;
+}
+ 
+.logout-form {
+    margin: 0;
+}
+ 
+.logout-btn {
+    border: none;
+    background: transparent;
+    color: #665353;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+ 
+.logout-btn:hover {
+    color: #c66b83;
+}
+ 
+/* MAIN PAGE LAYOUT */
+ 
+.main-content {
+    width: min(1120px, 92%);
+    margin: 0 auto;
+    padding: 42px 0 60px;
+    flex: 1;
+}
+ 
+.main-content h1,
+.main-content h2,
+.main-content h3 {
+    color: #493b3b;
+}
+ 
+/* ADD BOOK / EDIT BOOK FORM */
+ 
+.form-page {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 18px 0 35px;
+}
+ 
+.form-card {
+    width: 100%;
+    max-width: 590px;
+    padding: 38px 42px;
+    background: #ffffff;
+    border: 1px solid #f4e2e2;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(130, 75, 75, 0.07);
+}
+ 
+.form-heading {
+    text-align: center;
+    margin-bottom: 32px;
+}
+ 
+.form-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin-bottom: 12px;
+    background: #fdf0f0;
+    border-radius: 18px;
+    font-size: 30px;
+}
+ 
+.form-heading h2 {
+    margin: 5px 0 8px;
+    color: #8f465c;
+    font-size: 27px;
+    font-weight: 750;
+}
+ 
+.form-heading p {
+    margin: 0;
+    color: #927f7f;
+    font-size: 14px;
+    line-height: 1.6;
+}
+ 
+/* FORM FIELDS */
+ 
+.book-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+ 
+.form-group {
+    width: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+ 
+.form-group label {
+    color: #594747;
+    font-size: 14px;
+    font-weight: 650;
+}
+ 
+.form-group input,
+.form-group textarea,
+.form-group select {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 13px 15px;
+    border: 1px solid #ead7d7;
+    border-radius: 10px;
+    outline: none;
+    background: #fffdfd;
+    color: #493b3b;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+}
+ 
+.form-group input,
+.form-group select {
+    min-height: 48px;
+}
+ 
+.form-group textarea {
+    min-height: 125px;
+    resize: vertical;
+}
+ 
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #e49aaa;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(245, 175, 175, 0.18);
+}
+ 
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #b9a7a7;
+}
+ 
+.form-group small {
+    color: #927f7f;
+    font-size: 12px;
+    line-height: 1.5;
+}
+ 
+/* FORM BUTTONS */
+ 
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+ 
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 46px;
+    padding: 12px 23px;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+ 
+.btn-primary {
+    flex: 1;
+    background: #d77f95;
+    color: #ffffff;
+}
+ 
+.btn-primary:hover {
+    background: #c66b83;
+    transform: translateY(-1px);
+}
+ 
+.btn-secondary {
+    background: #f8eeee;
+    color: #805665;
+}
+ 
+.btn-secondary:hover {
+    background: #f3dfdf;
+}
+ 
+/* VALIDATION ERRORS */
+ 
+.error-message {
+    margin: 5px 0 0;
+    color: #c04d61;
+    font-size: 13px;
+}
+ 
+/* ALERT MESSAGES */
+ 
+.messages-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto 25px;
+}
+ 
+.alert {
+    padding: 13px 17px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+ 
+.alert-success {
+    background: #edf8ef;
+    color: #39734b;
+}
+ 
+.alert-error {
+    background: #fff0f0;
+    color: #b64d5c;
+}
+ 
+.alert-warning {
+    background: #fff7e8;
+    color: #936c29;
+}
+ 
+/* FOOTER */
+ 
+.footer {
+    width: 100%;
+    padding: 22px 15px;
+    text-align: center;
+    background: #ffffff;
+    border-top: 1px solid #f3dddd;
+}
+ 
+.footer p {
+    margin: 0;
+    color: #a18b8b;
+    font-size: 13px;
+}
+ 
+/* RESPONSIVE DESIGN */
+ 
+@media (max-width: 700px) {
+ 
+    .nav-container {
+        padding: 16px 0;
+        flex-direction: column;
+        gap: 16px;
+    }
+ 
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+ 
+    .main-content {
+        padding: 25px 0 40px;
+    }
+ 
+    .form-card {
+        padding: 28px 22px;
+        border-radius: 16px;
+    }
+ 
+    .form-heading h2 {
+        font-size: 23px;
+    }
+ 
+    .form-actions {
+        flex-direction: column;
+    }
+ 
+    .form-actions .btn {
+        width: 100%;
+    }
+}
+ 
+@media (max-width: 380px) {
+ 
+    .nav-links {
+        gap: 12px;
+    }
+ 
+    .nav-links a,
+    .logout-btn {
+        font-size: 13px;
+    }
+ 
+    .form-card {
+        padding: 24px 17px;
+    }
+}
+ 
