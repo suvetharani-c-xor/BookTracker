@@ -1,0 +1,58 @@
+ 
+services:
+ 
+  # Django application
+  web:
+    build: .
+    command: python manage.py runserver 0.0.0.0:8000
+ 
+    env_file:
+      - .env
+ 
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+ 
+    ports:
+      - "8011:8000"
+ 
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+ 
+  # PostgreSQL database
+  db:
+    image: postgres:15
+ 
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+ 
+    volumes:
+      - booktracker_postgres_data:/var/lib/postgresql/data
+ 
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+ 
+  # Redis cache
+  redis:
+    image: redis:7-alpine
+ 
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+ 
+# Persistent database storage
+volumes:
+  booktracker_postgres_data:
+ 
