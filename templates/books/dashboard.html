@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+ 
+{% block title %}Dashboard | Book Tracker{% endblock %}
+ 
+{% block content %}
+ 
+<div class="page-heading">
+    <div>
+        <h2>My Reading Dashboard</h2>
+        <p>Welcome back, {{ user.username }}! Keep track of your reading journey.</p>
+    </div>
+ 
+    <a href="{% url 'book_create' %}" class="btn">
+        + Add Book
+    </a>
+</div>
+ 
+ 
+<!-- Reading Statistics -->
+ 
+<div class="stats-grid">
+ 
+    <div class="stat-card">
+        <h3>Total Books</h3>
+        <p>{{ total_books }}</p>
+    </div>
+ 
+    <div class="stat-card">
+        <h3>Want to Read</h3>
+        <p>{{ want_to_read }}</p>
+    </div>
+ 
+    <div class="stat-card">
+        <h3>Currently Reading</h3>
+        <p>{{ currently_reading }}</p>
+    </div>
+ 
+    <div class="stat-card">
+        <h3>Completed</h3>
+        <p>{{ completed }}</p>
+    </div>
+ 
+</div>
+ 
+ 
+<!-- Recently Added Books -->
+ 
+<div class="section-heading">
+    <h3>Recently Added Books</h3>
+ 
+    <a href="{% url 'book_list' %}">
+        View All Books →
+    </a>
+</div>
+ 
+<div class="book-grid">
+ 
+    {% for book in recent_books %}
+ 
+        <div class="book-card">
+ 
+            <h3>{{ book.title }}</h3>
+ 
+            <p>By {{ book.author }}</p>
+ 
+            <span class="status-badge status-{{ book.status }}">
+                {{ book.get_status_display }}
+            </span>
+ 
+            <div class="book-actions">
+                <a href="{% url 'book_detail' book.pk %}">
+                    View Details
+                </a>
+            </div>
+ 
+        </div>
+ 
+    {% empty %}
+ 
+        <div class="empty-state">
+            <h3>Your reading journey starts here!</h3>
+ 
+            <p>You haven't added any books yet.</p>
+ 
+            <a href="{% url 'book_create' %}" class="btn">
+                Add Your First Book
+            </a>
+        </div>
+ 
+    {% endfor %}
+ 
+</div>
+
+<!-- Recent Activity -->
+ 
+<div class="section-heading">
+    <h3>Recent Activity</h3>
+</div>
+ 
+<div class="activity-list">
+ 
+    {% for activity in recent_activities %}
+ 
+        <div class="activity-card">
+ 
+            <div>
+                <strong>{{ activity.get_action_display }}</strong>
+ 
+                <p>{{ activity.book_title }}</p>
+            </div>
+ 
+            <small>
+                {{ activity.timestamp|date:"d M Y, h:i A" }}
+            </small>
+ 
+        </div>
+ 
+    {% empty %}
+ 
+        <div class="empty-state">
+            <p>No activity recorded yet.</p>
+        </div>
+ 
+    {% endfor %}
+ 
+</div>
+
+ 
+{% endblock %}
+ 
+ 

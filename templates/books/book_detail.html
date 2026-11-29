@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+ 
+{% block content %}
+ 
+<div class="detail-card">
+ 
+    <h2>{{ book.title }}</h2>
+ 
+    <p><strong>Author:</strong> {{ book.author }}</p>
+ 
+    <p><strong>Status:</strong> {{ book.get_status_display }}</p>
+ 
+    <p><strong>Notes:</strong></p>
+    <p>{{ book.notes|default:"No notes added." }}</p>
+ 
+    <div class="book-actions">
+        <a href="{% url 'book_update' book.pk %}" class="btn">
+            Edit Book
+        </a>
+ 
+        <a href="{% url 'book_list' %}">Back to Library</a>
+    </div>
+ 
+</div>
+ 
+<div class="detail-card">
+ 
+    <h3>My Review</h3>
+ 
+    {% if review %}
+ 
+        <p>Rating: {{ review.rating }} / 5 ⭐</p>
+        <p>{{ review.review_text }}</p>
+ 
+        <a href="{% url 'book_review' book.pk %}" class="btn">
+            Edit Review
+        </a>
+ 
+    {% elif book.status == 'completed' %}
+ 
+        <p>Share your thoughts about this book.</p>
+ 
+        <a href="{% url 'book_review' book.pk %}" class="btn">
+            Write a Review
+        </a>
+ 
+    {% else %}
+ 
+        <p>Complete this book to write a review.</p>
+ 
+    {% endif %}
+ 
+</div>
+ 
+{% endblock %}
+ 

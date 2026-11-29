@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+ 
+{% block content %}
+ 
+<h2>{{ page_title }}</h2>
+ 
+<form method="POST">
+    {% csrf_token %}
+ 
+    {% if form.non_field_errors %}
+        <div class="error-message">
+            {% for error in form.non_field_errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+ 
+    {% for field in form %}
+ 
+        <div class="form-group">
+ 
+            <label for="{{ field.id_for_label }}">
+                {{ field.label }}
+            </label>
+ 
+            {{ field }}
+ 
+            {% if field.help_text %}
+                <small>{{ field.help_text }}</small>
+            {% endif %}
+ 
+            {% for error in field.errors %}
+                <p class="error-message">
+                    {{ error }}
+                </p>
+            {% endfor %}
+ 
+        </div>
+ 
+    {% endfor %}
+ 
+    <button type="submit">Save Book</button>
+ 
+</form>
+ 
+{% endblock %}
+ 

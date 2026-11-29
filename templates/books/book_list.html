@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+ 
+{% block content %}
+ 
+<div class="page-heading">
+    <div>
+        <h2>My Reading Library</h2>
+        <p>All your favourite books in one place.</p>
+    </div>
+ 
+    <a href="{% url 'book_create' %}" class="btn">
+        + Add Book
+    </a>
+</div>
+ 
+<div class="book-grid">
+ 
+    {% for book in books %}
+ 
+        <div class="book-card">
+ 
+            <h3>{{ book.title }}</h3>
+ 
+            <p>By {{ book.author }}</p>
+ 
+            <span class="status-badge status-{{ book.status }}">
+                {{ book.get_status_display }}
+            </span>
+ 
+            <div class="book-actions">
+                <a href="{% url 'book_detail' book.pk %}">View</a>
+                <a href="{% url 'book_update' book.pk %}">Edit</a>
+ 
+                <form method="POST"
+                      action="{% url 'book_delete' book.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="delete-btn">
+                        Delete
+                    </button>
+                </form>
+            </div>
+ 
+        </div>
+ 
+    {% empty %}
+ 
+        <div class="empty-state">
+            <h3>Your library is empty!</h3>
+            <p>Start building your reading collection.</p>
+            <a href="{% url 'book_create' %}" class="btn">
+                Add Your First Book
+            </a>
+        </div>
+ 
+    {% endfor %}
+ 
+</div>
+ 
+{% endblock %}
+ 
